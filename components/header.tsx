@@ -11,9 +11,10 @@ import { BrandLogo } from "@/components/brand-logo"
 import { RedesSociales } from "@/components/redes-sociales"
 import { useLocations } from "@/components/locations-context"
 import { WHATSAPP_RESPALDO, waLink } from "@/lib/whatsapp"
+import { CURSOS_ACTIVOS } from "@/lib/features"
 
 
-const navigation = [
+const todasLasSecciones = [
   { name: "Nosotros", href: "/#nosotros" },
   { name: "Productos", href: "/productos" },
   { name: "Cursos", href: "/cursos" },
@@ -38,6 +39,8 @@ function NavLink({ item, pathname }: { item: (typeof navigation)[number]; pathna
     </Link>
   )
 }
+
+const navigation = todasLasSecciones.filter((s) => CURSOS_ACTIVOS || s.href !== "/cursos")
 
 const NAV_IZQUIERDA = navigation.slice(0, 3)
 const NAV_DERECHA = navigation.slice(3)

@@ -1,4 +1,5 @@
 import { NEGOCIO } from "@/lib/seo"
+import { CURSOS_ACTIVOS } from "@/lib/features"
 import { Phone, MapPin, Clock, Facebook, MessageCircle } from "lucide-react"
 import type { Location } from "@/lib/data/locations"
 import type { Course } from "@/lib/data/courses"
@@ -58,7 +59,7 @@ export function Contact({ locations, courses }: ContactProps) {
           Cuéntanos tu <span className="italic text-primary">idea.</span>
         </p>
         <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Elige si quieres cotizar, pedir información de cursos o dejarnos una PQRS. Recibimos tus datos y te
+          Elige si quieres cotizar{CURSOS_ACTIVOS ? ", pedir información de cursos" : ""} o dejarnos una PQRS. Recibimos tus datos y te
           contactamos — y si prefieres algo inmediato, escríbenos por WhatsApp.
         </p>
 

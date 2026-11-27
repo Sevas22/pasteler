@@ -5,10 +5,11 @@ import Link from "next/link"
 import { motion } from "framer-motion"
 import { ArrowRight } from "lucide-react"
 import { MEDIA } from "@/lib/media"
+import { CURSOS_ACTIVOS } from "@/lib/features"
 import { RevealStagger, RevealItem } from "@/components/motion/reveal"
 import { useTilt } from "@/components/motion/use-tilt"
 
-const features = [
+const todas = [
   {
     title: "Cursos",
     href: "/cursos",
@@ -43,7 +44,9 @@ const features = [
   },
 ] as const
 
-function FeatureCard(item: (typeof features)[number]) {
+const features = todas.filter((f) => CURSOS_ACTIVOS || f.href !== "/cursos")
+
+function FeatureCard(item: (typeof todas)[number]) {
   const { rotateX, rotateY, onMouseMove, onMouseLeave } = useTilt(5)
 
   return (
@@ -93,7 +96,7 @@ export function HomeFeatureGrid() {
   return (
     <section className="bg-background py-12 sm:py-14 md:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <RevealStagger className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4 lg:gap-6">
+        <RevealStagger className={`grid grid-cols-2 gap-4 sm:gap-5 lg:gap-6 ${CURSOS_ACTIVOS ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
           {features.map((item) => (
             <RevealItem key={item.title}>
               <FeatureCard {...item} />

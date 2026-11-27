@@ -5,14 +5,17 @@ import type { Course } from "@/lib/data/courses"
 import { FormulariosSolicitud } from "@/components/formularios-solicitud"
 import { FondoMarca } from "@/components/ornaments/fondo-marca"
 import { WhatsAppCTA } from "@/components/whatsapp-cta"
+import { CURSOS_ACTIVOS } from "@/lib/features"
 
 const SERIF = { fontFamily: "var(--font-serif), ui-serif, Georgia, serif" }
 
-const OPCIONES = [
+const TODAS_LAS_OPCIONES = [
   { Icono: ClipboardList, titulo: "Cotiza tu pedido", texto: "Tortas personalizadas, postres o pedidos para eventos." },
   { Icono: GraduationCap, titulo: "Aprende con nosotros", texto: "Recibe fechas, valores y cupos de los cursos." },
   { Icono: MessageSquareWarning, titulo: "PQRS", texto: "Cuéntanos tu petición, queja, reclamo o sugerencia." },
 ] as const
+
+const OPCIONES = TODAS_LAS_OPCIONES.filter((o) => CURSOS_ACTIVOS || o.titulo !== "Aprende con nosotros")
 
 /** Formularios de solicitud en el inicio (los mismos de /contacto; llegan a /admin/solicitudes). */
 export function SolicitudHome({ locations, courses }: { locations: Location[]; courses: Course[] }) {

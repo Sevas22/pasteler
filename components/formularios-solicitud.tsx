@@ -14,10 +14,11 @@ import {
 } from "@/lib/solicitudes"
 import { cn } from "@/lib/utils"
 import { evento } from "@/lib/analytics"
+import { CURSOS_ACTIVOS } from "@/lib/features"
 
 /** Tres formularios (PQRS, cotizador y cursos) que guardan en la bandeja /admin/solicitudes. */
 
-const PESTANAS: { tipo: TipoSolicitud; titulo: string; ayuda: string; Icono: typeof Send }[] = [
+const TODAS_LAS_PESTANAS: { tipo: TipoSolicitud; titulo: string; ayuda: string; Icono: typeof Send }[] = [
   {
     tipo: "cotizacion",
     titulo: "Cotizar",
@@ -38,6 +39,8 @@ const PESTANAS: { tipo: TipoSolicitud; titulo: string; ayuda: string; Icono: typ
   },
 ]
 
+const PESTANAS = TODAS_LAS_PESTANAS.filter((p) => CURSOS_ACTIVOS || p.tipo !== "curso")
+
 const CAMPO =
   "w-full rounded-[3px] border border-border bg-card px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary aria-[invalid=true]:border-destructive"
 
@@ -54,8 +57,8 @@ export function FormulariosSolicitud({ locations, courses }: Props) {
     const producto = p.get("producto") ?? p.get("servicio") ?? undefined
     const curso = p.get("curso") ?? undefined
     const porciones = p.get("porciones")?.trim().slice(0, 20) || undefined
-    if (formulario === "pqrs" || formulario === "cotizacion" || formulario === "curso") setActivo(formulario)
-    else if (curso) setActivo("curso")
+    if (formulario === "pqrs" || formulario === "cotizacion" || (CURSOS_ACTIVOS && formulario === "curso")) setActivo(formulario)
+    else if (CURSOS_ACTIVOS && curso) setActivo("curso")
     setInicial({ producto, curso, porciones })
   }, [])
 

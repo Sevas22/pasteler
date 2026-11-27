@@ -1,4 +1,5 @@
 import type { Location } from "@/lib/data/locations"
+import { CURSOS_ACTIVOS } from "@/lib/features"
 
 /** Preguntas frecuentes del sitio. Las respuestas sobre sedes se arman con los datos reales de Supabase. */
 
@@ -46,7 +47,7 @@ const CURSOS: Faq = {
 }
 
 /** Selección corta para mostrar en otras páginas (p. ej. contacto). */
-export const FAQS_DESTACADAS: Faq[] = [ANTICIPACION, ENVIOS, PERSONALIZAR, ALERGIAS, CURSOS]
+export const FAQS_DESTACADAS: Faq[] = [ANTICIPACION, ENVIOS, PERSONALIZAR, ALERGIAS, ...(CURSOS_ACTIVOS ? [CURSOS] : [])]
 
 function listar(items: string[]): string {
   if (items.length <= 1) return items.join("")
@@ -91,7 +92,7 @@ function respuestaWhatsapp(locations: Location[]): string {
 }
 
 export function construirFaqs(locations: Location[]): GrupoFaq[] {
-  return [
+  const grupos: GrupoFaq[] = [
     {
       id: "pedidos",
       titulo: "Pedidos y tortas personalizadas",
@@ -211,4 +212,5 @@ export function construirFaqs(locations: Location[]): GrupoFaq[] {
       preguntas: [CURSOS],
     },
   ]
+  return CURSOS_ACTIVOS ? grupos : grupos.filter((g) => g.id !== "cursos")
 }

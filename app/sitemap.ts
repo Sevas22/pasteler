@@ -3,6 +3,7 @@ import { ARTICULOS } from "@/lib/blog"
 import { getLocationsPublic } from "@/lib/data/locations"
 import { getProductosPublic } from "@/lib/data/productos"
 import { absoluteUrl } from "@/lib/seo"
+import { CURSOS_ACTIVOS } from "@/lib/features"
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [productos, sedes] = await Promise.all([getProductosPublic(), getLocationsPublic()])
@@ -18,7 +19,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl("/preguntas-frecuentes"), lastModified: ahora, changeFrequency: "monthly", priority: 0.7 },
     { url: absoluteUrl("/tratamiento-de-datos"), lastModified: ahora, changeFrequency: "yearly", priority: 0.2 },
     { url: absoluteUrl("/politica-de-privacidad"), lastModified: ahora, changeFrequency: "yearly", priority: 0.2 },
-    { url: absoluteUrl("/cursos"), lastModified: ahora, changeFrequency: "monthly", priority: 0.4 },
+    ...(CURSOS_ACTIVOS
+      ? ([{ url: absoluteUrl("/cursos"), lastModified: ahora, changeFrequency: "monthly", priority: 0.4 }] as const)
+      : []),
   ]
 
   const sedesUrls: MetadataRoute.Sitemap = sedes.map((s) => ({

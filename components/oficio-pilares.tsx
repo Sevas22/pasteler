@@ -1,10 +1,11 @@
 import Image from "next/image"
 import { Croissant, GraduationCap, Handshake, ImagePlus, MapPin, PackageCheck } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { CURSOS_ACTIVOS } from "@/lib/features"
 
 const SERIF = { fontFamily: "var(--font-serif), ui-serif, Georgia, serif" }
 
-const PILARES = [
+const TODOS_LOS_PILARES = [
   {
     icono: Croissant,
     titulo: "Panadería, pastelería y repostería",
@@ -36,6 +37,8 @@ const PILARES = [
     texto: "Grupos reducidos para quienes quieren aprender el oficio desde cero.",
   },
 ] as const
+
+const PILARES = TODOS_LOS_PILARES.filter((p) => CURSOS_ACTIVOS || p.titulo !== "Cursos de pastelería")
 
 /** Formas orgánicas (coordenadas 0–1, se adaptan al tamaño de cada foto). */
 const FORMAS = {
